@@ -21,8 +21,12 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
         {/* Shop Brand & About */}
         <div>
-          <h3 className="font-display text-2xl font-bold text-white">{shopInfo.name}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-white/75">
+          <img
+            src="/logo-light.png"
+            alt={shopInfo.name}
+            className="h-12 w-auto object-contain"
+          />
+          <p className="mt-3 text-sm leading-relaxed text-white/75">
             {shopInfo.tagline}. Your trusted local destination for car, bike, truck, and tractor
             tyres across top brands, backed by expert wheel care.
           </p>

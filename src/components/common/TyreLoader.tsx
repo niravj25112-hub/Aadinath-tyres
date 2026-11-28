@@ -53,12 +53,14 @@ export default function TyreLoader({ isLoading }: TyreLoaderProps) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.4 }}
-            className="mt-5 text-center"
+            className="mt-5 flex flex-col items-center text-center"
           >
-            <p className="font-display text-2xl font-bold tracking-wide text-navy-dark">
-              Aadinath Tyres
-            </p>
-            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-cool-grey">
+            <img
+              src="/logo.png"
+              alt="Aadinath Tyres"
+              className="h-14 w-auto object-contain"
+            />
+            <p className="mt-2 text-xs uppercase tracking-[0.2em] text-cool-grey">
               Rolling out...
             </p>
           </motion.div>
