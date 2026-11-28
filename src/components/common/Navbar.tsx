@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { shopInfo } from '../../data/shopInfo';
+import GooeyNav from './GooeyNav';
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -14,63 +15,53 @@ const navLinks = [
   { to: '/contact', label: 'Contact' },
 ];
 
+const gooeyItems = navLinks.map((link) => ({ label: link.label }));
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const activeIndex = Math.max(
+    0,
+    navLinks.findIndex((link) =>
+      link.to === '/' ? pathname === '/' : pathname === link.to || pathname.startsWith(`${link.to}/`)
+    )
+  );
 
   return (
-    <header className="sticky top-0 z-40 bg-navy-mid text-white shadow-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 text-navy-dark shadow-sm backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <svg
-            width="34"
-            height="34"
-            viewBox="0 0 100 100"
-            fill="none"
-            className="transition-transform duration-500 group-hover:rotate-90"
-            aria-hidden="true"
-          >
-            <circle cx="50" cy="50" r="42" stroke="#FFFFFF" strokeWidth="12" />
-            <circle cx="50" cy="50" r="24" stroke="#FFFFFF" strokeWidth="3" />
-            <circle cx="50" cy="50" r="9" fill="#E8162B" />
-          </svg>
-          <div>
-            <span className="font-display text-xl font-bold tracking-wide text-white">
-              {shopInfo.name}
-            </span>
-            <p className="hidden text-[11px] uppercase tracking-widest text-white/70 sm:block">
-              Multi-Brand Tyre Shop
-            </p>
-          </div>
+          <img
+            src="/logo.png"
+            alt={shopInfo.name}
+            className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-11"
+          />
         </Link>
 
-        {/* Desktop Links */}
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main Navigation">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === '/'}
-              className={({ isActive }) =>
-                `relative py-1 text-sm font-medium transition-colors ${
-                  isActive ? 'text-white' : 'text-white/75 hover:text-white'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {link.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-underline"
-                      className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-brand-red"
-                    />
-                  )}
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
+        {/* Desktop Links (React Bits GooeyNav) */}
+        <div className="hidden lg:flex">
+          <GooeyNav
+            items={gooeyItems}
+            activeIndex={activeIndex}
+            onChange={(index) => navigate(navLinks[index].to)}
+            theme="light"
+            size="sm"
+            frame={false}
+            color="#E8162B"
+            activeTextColor="#FFFFFF"
+            colors={['#E8162B', '#FF4D5E', '#0F1F3D']}
+            particleCount={15}
+            spread={56}
+            animationTime={600}
+            timeVariance={300}
+            gooeyness={0.5}
+            wobble={0.5}
+            hoverEffect={true}
+          />
+        </div>
 
         {/* Desktop Call CTA + Mobile Toggle */}
         <div className="flex items-center gap-3">
@@ -85,7 +76,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-white hover:bg-white/10 lg:hidden"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-navy-dark hover:bg-surface lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -102,7 +93,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/10 bg-navy-dark lg:hidden"
+            className="overflow-hidden border-t border-slate-200 bg-white lg:hidden"
             aria-label="Mobile Navigation"
           >
             <div className="space-y-1 px-4 py-4">
@@ -116,7 +107,7 @@ export default function Navbar() {
                     `block rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                       isActive
                         ? 'bg-brand-red text-white'
-                        : 'text-white/80 hover:bg-white/10 hover:text-white'
+                        : 'text-navy-dark/80 hover:bg-surface hover:text-navy-dark'
                     }`
                   }
                 >
