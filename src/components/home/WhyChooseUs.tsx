@@ -26,7 +26,7 @@ const highlights = [
   {
     icon: Award,
     title: 'Multi-Brand Selection',
-    description: 'MRF, CEAT, Apollo, Bridgestone, Michelin, JK Tyre — all top brands under one roof.',
+    description: 'MRF, CEAT, Yokohama, Goodyear, JK Tyre & Bridgestone — all top brands under one roof.',
   },
   {
     icon: Users,
