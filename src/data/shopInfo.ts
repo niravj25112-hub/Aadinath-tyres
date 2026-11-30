@@ -5,8 +5,8 @@ export const shopInfo = {
   phoneHref: 'tel:+918005850980',
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '919413016262',
   email: 'kamlesh72jain@gmail.com',
-  address: 'Shop Address Coming Soon — Update in src/data/shopInfo.ts',
-  city: 'India',
-  timings: 'Mon – Sat: 9:30 AM – 8:30 PM | Sun: 10:00 AM – 2:00 PM',
+  address: 'Near VK Motors, Chitri, Dungarpur, Rajasthan – 314035',
+  city: 'Chitri, Dungarpur, Rajasthan',
+  timings: 'Mon – Sun: 9:00 AM – 7:00 PM',
   mapEmbedUrl: '',
 };
