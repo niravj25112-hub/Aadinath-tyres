@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Clock, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { Clock, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { shopInfo } from '../../data/shopInfo';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
@@ -15,6 +15,46 @@ const navLinks = [
   { to: '/contact', label: 'Contact' },
 ];
 
+function TickerItems() {
+  return (
+    <div className="flex shrink-0 items-center gap-8 px-4">
+      <span className="flex items-center gap-1.5 whitespace-nowrap">
+        <MapPin className="h-3.5 w-3.5 text-brand-red" />
+        {shopInfo.address}
+      </span>
+      <span className="text-brand-red">•</span>
+      <span className="flex items-center gap-1.5 whitespace-nowrap">
+        <Clock className="h-3.5 w-3.5 text-brand-red" />
+        {shopInfo.timings}
+      </span>
+      <span className="text-brand-red">•</span>
+      <a
+        href={shopInfo.phoneHref}
+        className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-white transition hover:text-brand-red"
+      >
+        <Phone className="h-3.5 w-3.5 text-brand-red" />
+        Call: {shopInfo.phoneDisplay}
+      </a>
+      <span className="text-brand-red">•</span>
+      <a
+        href={getWhatsAppUrl('Hi Aadinath Tyres, I would like to enquire about tyres.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-emerald-400 transition hover:text-emerald-300"
+      >
+        <MessageCircle className="h-3.5 w-3.5" />
+        WhatsApp: +91 94130 16262
+      </a>
+      <span className="text-brand-red">•</span>
+      <span className="flex items-center gap-1.5 whitespace-nowrap">
+        <ShieldCheck className="h-3.5 w-3.5 text-brand-red" />
+        Authorized: MRF • CEAT • Yokohama • Goodyear • JK Tyre • Bridgestone
+      </span>
+      <span className="text-brand-red">•</span>
+    </div>
+  );
+}
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
@@ -24,39 +64,15 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 shadow-sm">
-      {/* Top Tier: Dealership Info Strip */}
-      <div className="hidden bg-navy-dark text-xs text-white/80 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-brand-red" />
-              {shopInfo.address}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-brand-red" />
-              {shopInfo.timings}
-            </span>
-          </div>
+      {/* Top Tier: Moving TV-News Style Ticker Strip */}
+      <div className="relative overflow-hidden bg-navy-dark py-1.5 text-xs text-white/90">
+        {/* Left & Right Subtle Edge Fades */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-navy-dark to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-navy-dark to-transparent" />
 
-          <div className="flex items-center gap-4">
-            <a
-              href={shopInfo.phoneHref}
-              className="flex items-center gap-1.5 font-medium text-white transition hover:text-brand-red"
-            >
-              <Phone className="h-3 w-3 text-brand-red" />
-              {shopInfo.phoneDisplay}
-            </a>
-            <span className="text-white/25">|</span>
-            <a
-              href={getWhatsAppUrl('Hi Aadinath Tyres, I would like to enquire about tyres.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 font-medium text-emerald-400 transition hover:text-emerald-300"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              WhatsApp Enquiry
-            </a>
-          </div>
+        <div className="animate-ticker-ltr items-center">
+          <TickerItems />
+          <TickerItems />
         </div>
       </div>
 
