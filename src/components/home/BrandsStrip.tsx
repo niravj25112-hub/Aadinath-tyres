@@ -29,7 +29,7 @@ export default function BrandsStrip() {
     >
       {/* Subtle background tyre-track radial accent */}
       <div
-        className="pointer-events-none absolute -right-40 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full opacity-40 blur-3xl transition-colors duration-700"
+        className="pointer-events-none absolute -right-40 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full opacity-50 blur-3xl transition-colors duration-700"
         style={{ backgroundColor: activeBrand.bgTint }}
       />
 
@@ -66,7 +66,7 @@ export default function BrandsStrip() {
             transition={{ duration: 0.6 }}
             className="hidden sm:flex lg:col-span-6 justify-center"
           >
-            <div className="relative flex h-[400px] w-[400px] items-center justify-center">
+            <div className="relative flex h-[410px] w-[410px] items-center justify-center">
               {/* Outer Dark Tyre Ring */}
               <div className="absolute inset-4 rounded-full border-[14px] border-navy-dark/90 shadow-inner" />
               {/* Rotating Dashed Tread Track */}
@@ -82,19 +82,19 @@ export default function BrandsStrip() {
                 <span className="text-[10px] font-semibold uppercase tracking-widest text-white/60">
                   Selected
                 </span>
-                <span
-                  className="mt-0.5 text-lg font-extrabold tracking-tight"
-                  style={{ color: activeBrand.accent === '#003893' ? '#FACC15' : '#FFFFFF' }}
-                >
+                <span className="mt-0.5 text-lg font-extrabold tracking-tight text-white">
                   {activeBrand.name}
                 </span>
-                <span className="mt-1 h-1 w-8 rounded-full bg-brand-red" />
+                <span
+                  className="mt-1.5 h-1 w-8 rounded-full transition-colors duration-500"
+                  style={{ backgroundColor: activeBrand.accent }}
+                />
               </div>
 
               {/* 6 Orbital Brand Nodes */}
               {BRANDS_DATA.map((brand, idx) => {
                 const angleRad = (ORBIT_ANGLES[idx] * Math.PI) / 180;
-                const radius = 158;
+                const radius = 160;
                 const x = Math.cos(angleRad) * radius;
                 const y = Math.sin(angleRad) * radius;
                 const isActive = idx === activeIndex;
@@ -107,15 +107,20 @@ export default function BrandsStrip() {
                     onMouseEnter={() => setActiveIndex(idx)}
                     style={{
                       transform: `translate(${String(x)}px, ${String(y)}px)`,
+                      boxShadow: isActive ? `0 12px 30px -6px ${brand.glowColor}` : undefined,
                     }}
-                    className={`absolute z-20 flex h-16 w-28 items-center justify-center rounded-2xl border-2 bg-white px-2.5 shadow-md transition-all duration-300 cursor-pointer ${
+                    className={`absolute z-20 flex h-16 w-30 items-center justify-center overflow-hidden rounded-2xl border-2 bg-white px-2.5 py-2 shadow-md transition-all duration-300 cursor-pointer ${
                       isActive
-                        ? 'scale-115 border-brand-red shadow-xl shadow-brand-red/20 ring-4 ring-brand-red/15'
-                        : 'border-slate-200/80 opacity-85 hover:scale-105 hover:opacity-100 hover:border-navy-dark/30'
+                        ? 'scale-115 border-brand-red ring-4 ring-brand-red/15'
+                        : 'border-slate-200/80 opacity-90 hover:scale-105 hover:opacity-100 hover:border-navy-dark/30'
                     }`}
                     aria-label={`Select ${brand.name}`}
                   >
-                    {brand.compactLogo}
+                    <img
+                      src={brand.logoSrc}
+                      alt={brand.name}
+                      className={`max-h-10 w-auto object-contain ${brand.hasDarkBg ? 'rounded-md' : ''}`}
+                    />
                   </button>
                 );
               })}
@@ -132,23 +137,36 @@ export default function BrandsStrip() {
                   key={brand.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`flex items-center justify-center rounded-2xl border-2 bg-white px-3 py-4 shadow-sm transition-all ${
+                  style={{
+                    boxShadow: isActive ? `0 10px 24px -6px ${brand.glowColor}` : undefined,
+                  }}
+                  className={`flex h-16 items-center justify-center rounded-2xl border-2 bg-white px-3 py-2.5 shadow-sm transition-all ${
                     isOffset ? 'translate-y-2' : ''
                   } ${
                     isActive
-                      ? 'border-brand-red shadow-lg ring-2 ring-brand-red/15'
-                      : 'border-slate-200/80 opacity-85'
+                      ? 'border-brand-red ring-2 ring-brand-red/15'
+                      : 'border-slate-200/80 opacity-90'
                   }`}
                 >
-                  {brand.compactLogo}
+                  <img
+                    src={brand.logoSrc}
+                    alt={brand.name}
+                    className={`max-h-9 w-auto object-contain ${brand.hasDarkBg ? 'rounded-md' : ''}`}
+                  />
                 </button>
               );
             })}
           </div>
 
-          {/* Right: Dynamic Brand Spotlight Card */}
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xl sm:p-9">
+          {/* Right: Dynamic Glowing Brand Spotlight Card */}
+          <div className="relative lg:col-span-6">
+            {/* Ambient Glow Aura behind Spotlight Card */}
+            <div
+              className="pointer-events-none absolute -inset-2 rounded-3xl opacity-55 blur-2xl transition-colors duration-700"
+              style={{ backgroundColor: activeBrand.glowColor }}
+            />
+
+            <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white/95 p-7 shadow-2xl backdrop-blur-sm sm:p-9">
               {/* Top Accent Strip */}
               <div
                 className="absolute inset-x-0 top-0 h-1.5 transition-colors duration-500"
@@ -158,14 +176,18 @@ export default function BrandsStrip() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeBrand.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.28, ease: 'easeOut' }}
+                  initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                  transition={{ duration: 0.32, ease: 'easeOut' }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-4">
-                    <div className="rounded-xl bg-surface/80 p-3">
-                      {activeBrand.logo}
+                    <div className="flex h-16 items-center rounded-2xl border border-slate-100 bg-surface/80 px-4 py-2.5 shadow-inner">
+                      <img
+                        src={activeBrand.logoSrc}
+                        alt={activeBrand.name}
+                        className={`max-h-11 w-auto object-contain ${activeBrand.hasDarkBg ? 'rounded-lg' : ''}`}
+                      />
                     </div>
                     <span className="rounded-full bg-navy-dark/5 px-3 py-1 text-xs font-semibold text-navy-dark">
                       {String(activeIndex + 1)} / {String(BRANDS_DATA.length)}
@@ -174,7 +196,7 @@ export default function BrandsStrip() {
 
                   <p
                     className="mt-5 text-sm font-bold uppercase tracking-wider"
-                    style={{ color: activeBrand.accent }}
+                    style={{ color: activeBrand.accent === '#EAB308' ? '#B45309' : activeBrand.accent }}
                   >
                     {activeBrand.tagline}
                   </p>
@@ -204,7 +226,7 @@ export default function BrandsStrip() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-brand-red/20 transition hover:bg-brand-red-dark"
+                      className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-red/25 transition hover:scale-[1.02] hover:bg-brand-red-dark"
                     >
                       <MessageCircle className="h-4 w-4" />
                       Enquire {activeBrand.name} on WhatsApp
