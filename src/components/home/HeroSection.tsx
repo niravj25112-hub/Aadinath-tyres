@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Phone, MessageCircle, ChevronDown, ShieldCheck, Gauge } from 'lucide-react';
+import { Phone, MessageCircle, ChevronDown } from 'lucide-react';
 import { shopInfo } from '../../data/shopInfo';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
 import HeroBackground from './HeroBackground';
@@ -142,36 +142,6 @@ function PerformanceWheelShowcase() {
           <circle cx="120" cy="120" r="6" fill="#E8162B" />
         </svg>
       </div>
-
-      {/* Floating Glassmorphism Badge 1 */}
-      <motion.div
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-3 -left-2 rounded-2xl border border-white/15 bg-navy-dark/85 px-4 py-2.5 text-white shadow-2xl backdrop-blur-md sm:-left-6"
-      >
-        <div className="flex items-center gap-2">
-          <Gauge className="h-4 w-4 text-brand-red" />
-          <div>
-            <p className="text-[11px] font-medium text-white/60">Quick Turnaround</p>
-            <p className="text-sm font-bold text-white">30-Min Fitting</p>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Floating Glassmorphism Badge 2 */}
-      <motion.div
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -right-2 top-2 rounded-2xl border border-white/15 bg-white/95 px-4 py-2.5 shadow-2xl backdrop-blur-md sm:-right-6"
-      >
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-brand-red" />
-          <div>
-            <p className="text-[11px] font-semibold text-cool-grey">Authorized</p>
-            <p className="text-sm font-bold text-navy-dark">6 Top Brands</p>
-          </div>
-        </div>
-      </motion.div>
     </div>
   );
 }
