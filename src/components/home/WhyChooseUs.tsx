@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Gauge, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Gauge } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
@@ -22,7 +22,7 @@ const principles = [
 ];
 
 /**
- * Option B: Real workshop technician photograph + mini floating stat badges.
+ * Option B: Clean workshop photo (no floating clutter) + 10-Min Fitting badge + card-style 01/02/03 principles.
  */
 export default function WhyChooseUs() {
   const { ref, isInView } = useScrollAnimation<HTMLElement>({ threshold: 0.15 });
@@ -37,56 +37,32 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.55 }}
           className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
         >
-          {/* Left: Real Workshop Photo + Mini Stat Badges */}
+          {/* Left: Clean Uncluttered Workshop Photo */}
           <div className="lg:col-span-6">
-            <div className="relative">
-              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl">
-                <img
-                  src="/workshop-care.jpg"
-                  alt="Technician inspecting and fitting an alloy wheel at Aadinath Tyres workshop"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </div>
-
-              {/* Floating Mini Stat Badge 1 */}
-              <div className="absolute -bottom-4 left-4 rounded-xl border border-slate-200 bg-white/95 px-4 py-2.5 shadow-xl backdrop-blur-md sm:left-6">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
-                    <ShieldCheck className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-cool-grey">
-                      Authorized
-                    </p>
-                    <p className="text-sm font-bold text-navy-dark">6 Top Brands</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Mini Stat Badge 2 */}
-              <div className="absolute -top-4 right-4 rounded-xl border border-white/15 bg-navy-dark/95 px-4 py-2.5 text-white shadow-xl backdrop-blur-md sm:right-6">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red text-white">
-                    <Gauge className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-medium text-white/65">Quick Service</p>
-                    <p className="text-sm font-bold text-white">30-Min Fitting</p>
-                  </div>
-                </div>
-              </div>
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl">
+              <img
+                src="/workshop-care.jpg"
+                alt="Technician inspecting and fitting an alloy wheel at Aadinath Tyres workshop"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
             </div>
 
-            <p className="mt-7 font-mono text-xs uppercase tracking-widest text-cool-grey">
+            <p className="mt-4 font-mono text-xs uppercase tracking-widest text-cool-grey">
               02 / The details make the difference
             </p>
           </div>
 
-          {/* Right: Editorial Story + 01-03 Numbered List */}
+          {/* Right: 10-Min Fitting Highlight + Editorial Story + Card-Style 01-03 Principles */}
           <div className="lg:col-span-6">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">
-              More Than Just Tyres
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">
+                More Than Just Tyres
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-dark px-3 py-1 text-xs font-bold text-white shadow-sm">
+                <Gauge className="h-3.5 w-3.5 text-brand-red" />
+                10-Min Fitting
+              </span>
+            </div>
 
             <h2 className="mt-3 font-sans text-4xl font-bold leading-tight text-navy-dark sm:text-5xl">
               Proper care.
@@ -100,9 +76,13 @@ export default function WhyChooseUs() {
               getting the job done right.
             </p>
 
-            <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+            {/* Card-Style 01 / 02 / 03 Principles */}
+            <div className="mt-7 space-y-3">
               {principles.map((item) => (
-                <div key={item.num} className="flex items-start gap-4 py-4">
+                <div
+                  key={item.num}
+                  className="group flex items-start gap-4 rounded-xl border border-slate-200/80 border-l-4 border-l-brand-red bg-white p-4 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                >
                   <span className="mt-0.5 font-mono text-xs font-bold text-brand-red">
                     {item.num}
                   </span>
