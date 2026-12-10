@@ -1,7 +1,6 @@
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Clock, MapPin, ShieldCheck } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Gauge, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { shopInfo } from '../../data/shopInfo';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
 const principles = [
@@ -22,61 +21,63 @@ const principles = [
   },
 ];
 
+/**
+ * Option B: Real workshop technician photograph + mini floating stat badges.
+ */
 export default function WhyChooseUs() {
   const { ref, isInView } = useScrollAnimation<HTMLElement>({ threshold: 0.15 });
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section ref={ref} className="bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55 }}
           className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
         >
-          {/* Left: Framed Editorial Shop Card with Offset Red Accent (Screenshot 5 inspiration) */}
+          {/* Left: Real Workshop Photo + Mini Stat Badges */}
           <div className="lg:col-span-6">
             <div className="relative">
-              <div className="absolute -bottom-3 -left-3 h-full w-full rounded-2xl border-b-4 border-l-4 border-brand-red" />
-
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-dark p-8 text-white shadow-xl sm:p-10">
-                <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand-red/20 blur-3xl" />
-
+              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl">
                 <img
-                  src="/logo-light.png"
-                  alt={shopInfo.name}
-                  className="relative h-12 w-auto object-contain"
+                  src="/workshop-care.jpg"
+                  alt="Technician inspecting and fitting an alloy wheel at Aadinath Tyres workshop"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                 />
+              </div>
 
-                <h3 className="relative mt-6 text-2xl font-bold leading-snug text-white sm:text-3xl">
-                  100% Genuine Tyres.
-                  <br />
-                  All Vehicle Types.
-                </h3>
+              {/* Floating Mini Stat Badge 1 */}
+              <div className="absolute -bottom-4 left-4 rounded-xl border border-slate-200 bg-white/95 px-4 py-2.5 shadow-xl backdrop-blur-md sm:left-6">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                    <ShieldCheck className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-cool-grey">
+                      Authorized
+                    </p>
+                    <p className="text-sm font-bold text-navy-dark">6 Top Brands</p>
+                  </div>
+                </div>
+              </div>
 
-                <p className="relative mt-3 text-sm leading-relaxed text-white/75">
-                  Cars, bikes, trucks &amp; tractors — sourced directly from authorized distributors
-                  and fitted by experienced technicians in under 30 minutes.
-                </p>
-
-                <div className="relative mt-6 space-y-2.5 border-t border-white/15 pt-5 text-xs text-white/80">
-                  <p className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-brand-red" />
-                    {shopInfo.address}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 shrink-0 text-brand-red" />
-                    {shopInfo.timings}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" />
-                    MRF • CEAT • Yokohama • Goodyear • JK Tyre • Bridgestone
-                  </p>
+              {/* Floating Mini Stat Badge 2 */}
+              <div className="absolute -top-4 right-4 rounded-xl border border-white/15 bg-navy-dark/95 px-4 py-2.5 text-white shadow-xl backdrop-blur-md sm:right-6">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red text-white">
+                    <Gauge className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-white/65">Quick Service</p>
+                    <p className="text-sm font-bold text-white">30-Min Fitting</p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <p className="mt-6 font-mono text-xs uppercase tracking-widest text-cool-grey">
+            <p className="mt-7 font-mono text-xs uppercase tracking-widest text-cool-grey">
               02 / The details make the difference
             </p>
           </div>
