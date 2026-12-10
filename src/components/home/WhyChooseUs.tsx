@@ -1,146 +1,126 @@
 import { motion } from 'framer-motion';
-import { ShieldCheck, Truck, Wrench, Clock, Award, Users } from 'lucide-react';
+import { ArrowUpRight, Clock, MapPin, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { shopInfo } from '../../data/shopInfo';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
-const highlights = [
+const principles = [
   {
-    icon: ShieldCheck,
-    title: '100% Genuine Tyres',
-    description:
-      'Every tyre we sell is sourced directly from authorized distributors — no second-hand, no duplicates.',
-    glow: 'from-brand-red/40 via-rose-500/20 to-navy-mid/40',
+    num: '01',
+    title: 'Advice you can understand',
+    description: 'Clear explanations about tread, comfort, and safety — without the jargon.',
   },
   {
-    icon: Truck,
-    title: 'All Vehicle Types',
-    description:
-      'Car, bike, truck, tractor, and commercial vehicles — we have tyres for every wheel on the road.',
-    glow: 'from-blue-500/40 via-brand-red/20 to-navy-mid/40',
+    num: '02',
+    title: 'Attention to the details',
+    description: 'From safe machine fitting to that final air-pressure and torque check.',
   },
   {
-    icon: Wrench,
-    title: 'Expert Wheel Care',
-    description:
-      'Professional fitting, balancing, alignment, and puncture repair by experienced technicians.',
-    glow: 'from-brand-red/40 via-amber-500/20 to-navy-mid/40',
-  },
-  {
-    icon: Clock,
-    title: 'Quick Service',
-    description:
-      'Walk in and drive out — most tyre fittings are completed within 30 minutes.',
-    glow: 'from-emerald-500/35 via-brand-red/20 to-navy-mid/40',
-  },
-  {
-    icon: Award,
-    title: 'Multi-Brand Selection',
-    description:
-      'MRF, CEAT, Yokohama, Goodyear, JK Tyre & Bridgestone — all top brands under one roof.',
-    glow: 'from-brand-red/40 via-purple-500/20 to-navy-mid/40',
-  },
-  {
-    icon: Users,
-    title: 'Customer First',
-    description:
-      "Honest advice on tyre choices, no upselling. We help you pick what's best for your vehicle and budget.",
-    glow: 'from-sky-500/40 via-brand-red/20 to-navy-mid/40',
+    num: '03',
+    title: 'Your drive comes first',
+    description: 'Honest multi-brand options suited to your vehicle and daily roads.',
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 32, scale: 0.96 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.5, ease: 'easeOut' as const },
-  },
-};
-
 export default function WhyChooseUs() {
-  const { ref, isInView } = useScrollAnimation<HTMLElement>({ threshold: 0.1 });
+  const { ref, isInView } = useScrollAnimation<HTMLElement>({ threshold: 0.15 });
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-white py-16 sm:py-24">
-      {/* Subtle background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[680px] -translate-x-1/2 rounded-full bg-brand-red/5 blur-3xl" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+    <section ref={ref} className="bg-surface py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center"
+          transition={{ duration: 0.55 }}
+          className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
         >
-          <span className="inline-block rounded-full bg-navy-dark/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-navy-dark">
-            Why Aadinath
-          </span>
-          <h2 className="mt-3 text-3xl font-bold text-navy-dark sm:text-4xl">
-            Why Thousands Trust Us
-          </h2>
-          <p className="mx-auto mt-2 max-w-xl text-cool-grey">
-            More than a tyre shop — we&apos;re your partner for safe, smooth, and worry-free driving.
-          </p>
-        </motion.div>
+          {/* Left: Framed Editorial Shop Card with Offset Red Accent (Screenshot 5 inspiration) */}
+          <div className="lg:col-span-6">
+            <div className="relative">
+              <div className="absolute -bottom-3 -left-3 h-full w-full rounded-2xl border-b-4 border-l-4 border-brand-red" />
 
-        {/* Glowing Info Cards Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {highlights.map((item) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                variants={cardVariants}
-                whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
-                className="group relative rounded-2xl p-[1.5px] transition-all duration-300"
-              >
-                {/* Animated Glowing Gradient Border */}
-                <div
-                  className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${item.glow} opacity-60 blur-[1px] transition-all duration-500 group-hover:opacity-100 group-hover:blur-[4px]`}
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-dark p-8 text-white shadow-xl sm:p-10">
+                <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand-red/20 blur-3xl" />
+
+                <img
+                  src="/logo-light.png"
+                  alt={shopInfo.name}
+                  className="relative h-12 w-auto object-contain"
                 />
 
-                {/* Outer Ambient Glow on Hover */}
-                <div className="pointer-events-none absolute -inset-1 rounded-3xl bg-brand-red/0 opacity-0 blur-xl transition-all duration-500 group-hover:bg-brand-red/15 group-hover:opacity-100" />
+                <h3 className="relative mt-6 text-2xl font-bold leading-snug text-white sm:text-3xl">
+                  100% Genuine Tyres.
+                  <br />
+                  All Vehicle Types.
+                </h3>
 
-                {/* Card Body */}
-                <div className="relative h-full overflow-hidden rounded-2xl bg-navy-dark p-7 text-white shadow-lg transition-colors duration-300">
-                  {/* Inner Corner Glow */}
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand-red/15 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:bg-brand-red/30" />
+                <p className="relative mt-3 text-sm leading-relaxed text-white/75">
+                  Cars, bikes, trucks &amp; tractors — sourced directly from authorized distributors
+                  and fitted by experienced technicians in under 30 minutes.
+                </p>
 
-                  {/* Light Sweep Shimmer on Hover */}
-                  <div className="pointer-events-none absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[125%] group-hover:opacity-100" />
-
-                  {/* Icon Badge */}
-                  <div className="relative flex h-13 w-13 items-center justify-center rounded-xl border border-white/10 bg-brand-red/15 text-brand-red shadow-[0_0_20px_rgba(232,22,43,0.25)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:bg-brand-red group-hover:text-white group-hover:shadow-[0_0_25px_rgba(232,22,43,0.65)]">
-                    <Icon className="h-6 w-6" />
-                  </div>
-
-                  <h3 className="relative mt-5 text-lg font-bold text-white transition-colors duration-300 group-hover:text-white">
-                    {item.title}
-                  </h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-white/70 transition-colors duration-300 group-hover:text-white/85">
-                    {item.description}
+                <div className="relative mt-6 space-y-2.5 border-t border-white/15 pt-5 text-xs text-white/80">
+                  <p className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 shrink-0 text-brand-red" />
+                    {shopInfo.address}
                   </p>
-
-                  {/* Bottom Glowing Accent Line */}
-                  <div className="relative mt-5 h-0.5 w-10 rounded-full bg-brand-red/60 transition-all duration-500 group-hover:w-full group-hover:bg-brand-red group-hover:shadow-[0_0_12px_rgba(232,22,43,0.8)]" />
+                  <p className="flex items-center gap-2">
+                    <Clock className="h-4 w-4 shrink-0 text-brand-red" />
+                    {shopInfo.timings}
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" />
+                    MRF • CEAT • Yokohama • Goodyear • JK Tyre • Bridgestone
+                  </p>
                 </div>
-              </motion.div>
-            );
-          })}
+              </div>
+            </div>
+
+            <p className="mt-6 font-mono text-xs uppercase tracking-widest text-cool-grey">
+              02 / The details make the difference
+            </p>
+          </div>
+
+          {/* Right: Editorial Story + 01-03 Numbered List */}
+          <div className="lg:col-span-6">
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">
+              More Than Just Tyres
+            </span>
+
+            <h2 className="mt-3 font-sans text-4xl font-bold leading-tight text-navy-dark sm:text-5xl">
+              Proper care.
+              <br />
+              No <span className="font-display italic">runaround.</span>
+            </h2>
+
+            <p className="mt-4 text-base leading-relaxed text-cool-grey">
+              You don&apos;t need to know everything about tyres. That&apos;s what we&apos;re here
+              for. We explain what your wheels need, help you understand your options, and focus on
+              getting the job done right.
+            </p>
+
+            <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+              {principles.map((item) => (
+                <div key={item.num} className="flex items-start gap-4 py-4">
+                  <span className="mt-0.5 font-mono text-xs font-bold text-brand-red">
+                    {item.num}
+                  </span>
+                  <div>
+                    <h3 className="font-sans text-base font-bold text-navy-dark">{item.title}</h3>
+                    <p className="mt-0.5 text-sm text-cool-grey">{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              to="/about"
+              className="mt-6 inline-flex items-center gap-2 border-b-2 border-navy-dark pb-1 text-sm font-bold text-navy-dark transition hover:border-brand-red hover:text-brand-red"
+            >
+              Get to know Aadinath Tyres
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>
