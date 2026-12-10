@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Clock, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, MapPin, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { shopInfo } from '../data/shopInfo';
 import { getWhatsAppUrl } from '../utils/whatsapp';
@@ -7,7 +7,7 @@ const principles = [
   {
     num: '01',
     title: 'Advice you can understand',
-    description: 'Clear explanations about tread, comfort, and durability — without the jargon.',
+    description: 'Clear explanations about tread, comfort, and safety — without the jargon.',
   },
   {
     num: '02',
@@ -21,6 +21,12 @@ const principles = [
   },
 ];
 
+const stats = [
+  { value: '6', label: 'Authorized Brands' },
+  { value: '10-Min', label: 'Quick Fitting' },
+  { value: '7 Days', label: 'Open Mon–Sun' },
+];
+
 const prepChecklist = [
   'Have your vehicle make and model ready.',
   'Note your tyre size on the sidewall, if you know it.',
@@ -30,75 +36,63 @@ const prepChecklist = [
 export default function About() {
   return (
     <div className="bg-white">
-      {/* Top 2-Column Editorial Split inspired by "Proper care. No runaround." */}
+      {/* Top 2-Column Editorial Split — Option A */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Framed Workshop Graphic Card with Offset Red Accent */}
+          {/* Left: Clean Workshop Photo + 3-Stat Bar */}
           <div className="lg:col-span-6">
-            <div className="relative">
-              {/* Offset Red Accent Frame */}
-              <div className="absolute -bottom-3 -left-3 h-full w-full rounded-2xl border-b-4 border-l-4 border-brand-red" />
-
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-dark p-8 text-white shadow-xl sm:p-10">
-                <img
-                  src="/logo-light.png"
-                  alt={shopInfo.name}
-                  className="h-14 w-auto object-contain"
-                />
-
-                <h2 className="mt-6 text-2xl font-bold leading-snug text-white sm:text-3xl">
-                  Serving Chitri &amp; Dungarpur with Genuine Tyres &amp; Honest Wheel Care.
-                </h2>
-
-                <p className="mt-3 text-sm leading-relaxed text-white/75">
-                  From everyday two-wheelers and family cars to commercial trucks and farm tractors,
-                  Aadinath Tyres brings 6 trusted brands together under one roof.
-                </p>
-
-                <div className="mt-6 space-y-2.5 border-t border-white/15 pt-5 text-xs text-white/80">
-                  <p className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-brand-red" />
-                    {shopInfo.address}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 shrink-0 text-brand-red" />
-                    {shopInfo.timings}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-brand-red" />
-                    Authorized: MRF • CEAT • Yokohama • Goodyear • JK Tyre • Bridgestone
-                  </p>
-                </div>
-              </div>
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl">
+              <img
+                src="/workshop-care.jpg"
+                alt="Technician inspecting and fitting an alloy wheel at Aadinath Tyres"
+                className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
             </div>
 
-            <p className="mt-6 font-mono text-xs uppercase tracking-widest text-cool-grey">
+            {/* Sleek 3-Stat Bar Underneath */}
+            <div className="mt-4 grid grid-cols-3 divide-x divide-slate-200 rounded-2xl border border-slate-200/80 bg-surface py-4 text-center">
+              {stats.map((stat) => (
+                <div key={stat.label} className="px-3">
+                  <p className="font-sans text-xl font-extrabold text-navy-dark sm:text-2xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-cool-grey">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-5 font-mono text-xs uppercase tracking-widest text-cool-grey">
               02 / The details make the difference
             </p>
           </div>
 
-          {/* Right: Editorial Story & 01-03 Principles */}
+          {/* Right: Editorial Story + Card-Style 01-03 Principles */}
           <div className="lg:col-span-6">
             <span className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">
               More Than Just Tyres
             </span>
 
-            <h1 className="mt-3 text-4xl font-bold leading-tight text-navy-dark sm:text-5xl">
+            <h1 className="mt-3 font-sans text-4xl font-bold leading-tight text-navy-dark sm:text-5xl">
               Proper care.
               <br />
-              No <span className="italic">runaround.</span>
+              No <span className="font-display italic">runaround.</span>
             </h1>
 
             <p className="mt-4 text-base leading-relaxed text-cool-grey">
               You don&apos;t need to know everything about tyres before you walk in. That&apos;s
-              what we&apos;re here for. We explain what your wheels need, help you compare trusted
-              brands, and focus on getting the job done right.
+              what we&apos;re here for. We explain what your wheels need, help you compare 6
+              trusted brands, and focus on getting the job done right.
             </p>
 
-            {/* 01 / 02 / 03 Numbered List */}
-            <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+            {/* Card-Style 01 / 02 / 03 Principles */}
+            <div className="mt-7 space-y-3">
               {principles.map((item) => (
-                <div key={item.num} className="flex items-start gap-4 py-4">
+                <div
+                  key={item.num}
+                  className="flex items-start gap-4 rounded-xl border border-slate-200/80 border-l-4 border-l-brand-red bg-surface/60 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md"
+                >
                   <span className="mt-0.5 font-mono text-xs font-bold text-brand-red">
                     {item.num}
                   </span>
@@ -108,6 +102,18 @@ export default function About() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Chitri Address & Timings Strip */}
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-surface/50 px-4 py-3 text-xs font-medium text-navy-dark/80">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-brand-red" />
+                {shopInfo.address}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-brand-red" />
+                {shopInfo.timings}
+              </span>
             </div>
 
             <Link
@@ -121,18 +127,17 @@ export default function About() {
         </div>
       </section>
 
-      {/* Bold Contrast Visit-Prep Band inspired by "Pop in. Roll out happier." */}
+      {/* Bold Contrast Visit-Prep Band */}
       <section className="bg-navy-dark py-16 text-white sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-          {/* Left */}
           <div className="lg:col-span-6 lg:border-r lg:border-white/15 lg:pr-10">
             <span className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">
               Let&apos;s Get You Road-Ready
             </span>
-            <h2 className="mt-3 text-4xl font-bold leading-tight text-white sm:text-5xl">
+            <h2 className="mt-3 font-sans text-4xl font-bold leading-tight text-white sm:text-5xl">
               Pop in.
               <br />
-              <span className="italic">Roll out happier.</span>
+              <span className="font-display italic">Roll out happier.</span>
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75 sm:text-base">
               Not sure what your tyres need? Start with a quick message or call — we&apos;ll help
@@ -151,9 +156,8 @@ export default function About() {
             </a>
           </div>
 
-          {/* Right: Preparation Checklist */}
           <div className="lg:col-span-6">
-            <h3 className="text-2xl font-bold text-white sm:text-3xl">
+            <h3 className="font-sans text-2xl font-bold text-white sm:text-3xl">
               A little preparation.
               <br />A better visit.
             </h3>
