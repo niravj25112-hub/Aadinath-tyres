@@ -64,21 +64,21 @@ export default function Navbar() {
         transition={{ duration: 0.28, ease: 'easeInOut' }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md"
+        className="sticky top-0 z-40 border-b-2 border-border bg-white"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
-          <Link to="/" className="group flex shrink-0 items-center">
+          <Link to="/" className="group flex shrink-0 items-center" aria-label={`${shopInfo.name} - Home`}>
             <img
               src="/logo.png"
-              alt={shopInfo.name}
+              alt=""
               className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-11"
             />
           </Link>
 
-          {/* Desktop Navigation with Animated Red Underline */}
+          {/* Desktop Navigation — utilitarian bold uppercase */}
           <nav
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-6 lg:flex"
             aria-label="Main Navigation"
           >
             {navLinks.map((link) => {
@@ -87,20 +87,11 @@ export default function Navbar() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`relative py-2 text-sm font-semibold tracking-wide transition-colors duration-200 ${
-                    active
-                      ? 'text-brand-red'
-                      : 'text-navy-dark/80 hover:text-navy-dark'
+                  className={`py-6 text-sm font-bold tracking-tight uppercase transition-colors ${
+                    active ? 'text-orange' : 'text-fg hover:text-orange'
                   }`}
                 >
                   {link.label}
-                  {active && (
-                    <motion.span
-                      layoutId="dealership-nav-line"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-x-0 -bottom-0.5 h-[3px] rounded-full bg-brand-red"
-                    />
-                  )}
                 </Link>
               );
             })}
@@ -110,7 +101,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href={shopInfo.phoneHref}
-              className="hidden items-center gap-2 rounded-lg bg-brand-red px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-red-dark sm:inline-flex"
+              className="hidden items-center gap-2 border-2 border-fg bg-fg px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white hover:text-fg sm:inline-flex"
             >
               <Phone className="h-4 w-4" />
               Call Now
@@ -119,7 +110,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center rounded-lg p-2 text-navy-dark transition hover:bg-surface lg:hidden"
+              className="inline-flex items-center justify-center border-2 border-fg px-3 py-2 text-fg transition hover:bg-fg hover:text-white lg:hidden"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
             >
@@ -136,7 +127,7 @@ export default function Navbar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="overflow-hidden border-t border-slate-200 bg-white lg:hidden"
+              className="overflow-hidden border-t border-border bg-white lg:hidden"
               aria-label="Mobile Navigation"
             >
               <div className="space-y-1 px-4 py-4">
@@ -147,10 +138,10 @@ export default function Navbar() {
                     end={link.to === '/'}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `block rounded-lg px-3 py-2.5 text-sm font-semibold transition ${
+                      `block px-3 py-3 text-sm font-medium transition ${
                         isActive
-                          ? 'border-l-4 border-brand-red bg-brand-red/5 text-brand-red'
-                          : 'text-navy-dark/80 hover:bg-surface hover:text-navy-dark'
+                          ? 'border-l-4 border-orange bg-orange-light text-orange'
+                          : 'text-fg-muted hover:bg-bg-alt hover:text-fg'
                       }`
                     }
                   >
@@ -159,7 +150,7 @@ export default function Navbar() {
                 ))}
                 <a
                   href={shopInfo.phoneHref}
-                  className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-brand-red px-4 py-2.5 text-sm font-semibold text-white"
+                  className="mt-3 flex items-center justify-center gap-2 rounded bg-orange px-4 py-3 text-sm font-semibold text-white"
                 >
                   <Phone className="h-4 w-4" />
                   Call {shopInfo.phoneDisplay}

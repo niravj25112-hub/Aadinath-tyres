@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { getWhatsAppUrl } from '../../utils/whatsapp';
 import { BRANDS_DATA, type BrandMeta } from './BrandLogos';
@@ -21,18 +21,16 @@ function MarqueeBrandCard({ brand, isActive, onSelect }: MarqueeCardProps) {
       onClick={onSelect}
       aria-label={`Select ${brand.name}`}
       aria-pressed={isActive}
-      className={`group mx-2.5 flex h-24 w-48 shrink-0 cursor-pointer items-center justify-center rounded-2xl border px-5 py-4 backdrop-blur-md transition-all duration-300 sm:w-56 ${
+      className={`group mx-2.5 flex h-24 w-48 shrink-0 cursor-pointer items-center justify-center border-2 px-5 py-4 transition-all duration-200 sm:w-56 ${
         isActive
-          ? 'border-brand-red bg-white shadow-[0_10px_28px_-6px_rgba(232,22,43,0.28)] ring-2 ring-brand-red/20'
-          : 'border-slate-200/80 bg-white/90 shadow-sm hover:-translate-y-0.5 hover:border-navy-dark/30 hover:bg-white hover:shadow-md'
+          ? 'border-orange bg-orange-light shadow-[0_0_0_2px_rgba(255,107,0,0.15)]'
+          : 'border-border bg-white hover:-translate-y-0.5 hover:border-fg'
       }`}
     >
       <img
         src={brand.logoSrc}
         alt={brand.name}
-        className={`max-h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
-          brand.hasDarkBg ? 'rounded-lg' : ''
-        }`}
+        className="max-h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
       />
     </button>
   );
@@ -51,7 +49,7 @@ export default function BrandsStrip() {
   };
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-surface py-16 sm:py-24">
+    <section ref={ref} className="relative overflow-hidden bg-bg-alt py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -60,15 +58,13 @@ export default function BrandsStrip() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-red/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-red">
-            <Sparkles className="h-3.5 w-3.5" />
-            Authorized Multi-Brand Dealer
+          <span className="inline-flex items-center gap-1.5 rounded border-2 border-orange bg-orange-light px-3 py-1 font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange">
+            Authorized Dealer
           </span>
-          <h2 className="mt-3 font-sans text-3xl font-bold text-navy-dark sm:text-4xl lg:text-5xl">
-            6 Iconic Tyre Brands.{' '}
-            <span className="font-display italic text-brand-red">One Trusted Roof.</span>
+          <h2 className="mt-3 text-3xl font-bold text-fg sm:text-4xl lg:text-5xl">
+            6 Iconic Tyre Brands. One Trusted Roof.
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-cool-grey">
+          <p className="mx-auto mt-2 max-w-xl text-fg-muted">
             Hover to pause or click any brand logo to explore its specialty and enquire on WhatsApp.
           </p>
         </motion.div>
@@ -76,9 +72,9 @@ export default function BrandsStrip() {
 
       {/* Dual-Direction Smooth Marquee Tracks */}
       <div className="marquee-track relative mt-12 space-y-4">
-        {/* Left & Right Soft Edge Fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-surface to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-surface to-transparent sm:w-28" />
+        {/* Left & Right Edge Fades */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-bg-alt to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-bg-alt to-transparent sm:w-28" />
 
         {/* Track 1: Glides Left */}
         <div className="overflow-hidden py-1">
@@ -111,15 +107,9 @@ export default function BrandsStrip() {
 
       {/* Interactive Brand Spotlight Card Below */}
       <div className="mx-auto mt-10 max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xl sm:p-9">
-          {/* Animated Top Accent Strip */}
-          <div
-            className="animate-border-flow absolute inset-x-0 top-0 h-1.5"
-            style={{
-              backgroundImage:
-                'linear-gradient(90deg, #0F1F3D, #E8162B, #1A3560, #E8162B)',
-            }}
-          />
+        <div className="relative overflow-hidden border-2 border-border bg-white p-7 shadow-none sm:p-9">
+          {/* Top Accent Strip */}
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-orange" />
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -132,17 +122,15 @@ export default function BrandsStrip() {
             >
               {/* Left: Logo + Tagline */}
               <div className="md:col-span-5">
-                <div className="inline-flex h-18 items-center rounded-2xl border border-slate-100 bg-surface/80 px-5 py-3 shadow-inner">
+                <div className="inline-flex h-18 items-center rounded-lg border border-border bg-bg-alt px-5 py-3">
                   <img
                     src={activeBrand.logoSrc}
                     alt={activeBrand.name}
-                    className={`max-h-12 w-auto object-contain ${
-                      activeBrand.hasDarkBg ? 'rounded-lg' : ''
-                    }`}
+                    className="max-h-12 w-auto object-contain"
                   />
                 </div>
 
-                <p className="mt-4 text-xs font-bold uppercase tracking-widest text-brand-red">
+                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-orange">
                   {activeBrand.tagline}
                 </p>
 
@@ -150,9 +138,9 @@ export default function BrandsStrip() {
                   {activeBrand.vehicles.map((vehicle) => (
                     <span
                       key={vehicle}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-navy-dark"
+                      className="tag-inspect"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5 text-brand-red" />
+                      <Check className="h-3.5 w-3.5 text-orange" />
                       {vehicle}
                     </span>
                   ))}
@@ -160,8 +148,8 @@ export default function BrandsStrip() {
               </div>
 
               {/* Right: Specialty + WhatsApp CTA + Brand Dots */}
-              <div className="flex flex-col justify-between gap-5 md:col-span-7 md:border-l md:border-slate-100 md:pl-8">
-                <p className="text-base leading-relaxed text-cool-grey">
+              <div className="flex flex-col justify-between gap-5 md:col-span-7 md:border-l md:border-border md:pl-8">
+                <p className="text-base leading-relaxed text-fg-muted">
                   {activeBrand.specialty}
                 </p>
 
@@ -172,7 +160,7 @@ export default function BrandsStrip() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-brand-red/25 transition hover:bg-brand-red-dark"
+                    className="inline-flex items-center gap-2 rounded bg-orange px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-hover"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Enquire {activeBrand.name}
@@ -186,10 +174,10 @@ export default function BrandsStrip() {
                         type="button"
                         onClick={() => setActiveIndex(idx)}
                         aria-label={`Show ${b.name}`}
-                        className={`h-2.5 cursor-pointer rounded-full transition-all ${
+                        className={`h-2 cursor-pointer rounded transition-all ${
                           idx === activeIndex
-                            ? 'w-7 bg-brand-red'
-                            : 'w-2.5 bg-slate-200 hover:bg-slate-300'
+                            ? 'w-6 bg-orange'
+                            : 'w-2 bg-border hover:bg-fg-muted'
                         }`}
                       />
                     ))}

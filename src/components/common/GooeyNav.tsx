@@ -15,7 +15,7 @@ export interface GooeyNavProps {
   initialActiveIndex?: number;
   activeIndex?: number;
   onChange?: (index: number, item: GooeyNavItem) => void;
-  theme?: 'dark' | 'light';
+  theme?: 'dark' | 'light' | 'industrial';
   color?: string;
   activeTextColor?: string;
   colors?: string[];
@@ -34,26 +34,36 @@ export interface GooeyNavProps {
 
 const THEMES = {
   dark: {
-    '--gn-frame': 'rgba(38, 35, 46, 0.66)',
-    '--gn-frame-edge': 'rgba(255, 255, 255, 0.08)',
-    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.07)',
+    '--gn-frame': 'rgba(10, 10, 10, 0.95)',
+    '--gn-frame-edge': 'rgba(255, 255, 255, 0.1)',
+    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.05)',
     '--gn-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--gn-ink': '#f4f4f5',
-    '--gn-muted': 'rgba(244, 244, 245, 0.72)'
+    '--gn-ink': '#ffffff',
+    '--gn-muted': 'rgba(255, 255, 255, 0.6)'
   },
   light: {
-    '--gn-frame': 'rgba(240, 240, 243, 0.8)',
-    '--gn-frame-edge': 'rgba(24, 24, 27, 0.07)',
+    '--gn-frame': 'rgba(255, 255, 255, 0.95)',
+    '--gn-frame-edge': 'rgba(0, 0, 0, 0.1)',
     '--gn-frame-highlight': 'rgba(255, 255, 255, 0.95)',
-    '--gn-frame-shadow': '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
-    '--gn-ink': '#27272a',
-    '--gn-muted': 'rgba(39, 39, 42, 0.62)'
+    '--gn-frame-shadow': '0 22px 44px -22px rgba(0, 0, 0, 0.15), 0 6px 16px -10px rgba(0, 0, 0, 0.08)',
+    '--gn-ink': '#0a0a0a',
+    '--gn-muted': 'rgba(10, 10, 10, 0.6)'
+  },
+  // Direction C: Bold Industrial & Honest - utilitarian dark theme
+  industrial: {
+    '--gn-frame': '#0a0a0a',
+    '--gn-frame-edge': 'rgba(255, 107, 0, 0.4)',
+    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.03)',
+    '--gn-frame-shadow': '0 4px 24px -4px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 107, 0, 0.2)',
+    '--gn-ink': '#ffffff',
+    '--gn-muted': 'rgba(255, 255, 255, 0.5)'
   }
 } as const;
 
 const PILLS = {
-  dark: { color: '#f4f4f5', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
-  light: { color: '#27272a', hover: 'rgba(24, 24, 27, 0.06)', shadow: 0.2 }
+  dark: { color: '#FF6B00', hover: 'rgba(255, 107, 0, 0.15)', shadow: 0.4 },
+  light: { color: '#FF6B00', hover: 'rgba(255, 107, 0, 0.1)', shadow: 0.2 },
+  industrial: { color: '#FF6B00', hover: 'rgba(255, 107, 0, 0.2)', shadow: 0.5 }
 } as const;
 
 const SIZES = { sm: 'gooey-nav--sm', md: 'gooey-nav--md', lg: 'gooey-nav--lg' } as const;
@@ -301,7 +311,7 @@ const GooeyNav = ({
   const engineRef = useRef<{ go: (index: number) => void; refresh: () => void } | null>(null);
   const indexRef = useRef(current);
 
-  const palette = theme === 'light' ? 'light' : 'dark';
+  const palette = (theme === 'light' ? 'light' : theme === 'industrial' ? 'industrial' : 'dark') as 'light' | 'dark' | 'industrial';
   const pillColor = color || PILLS[palette].color;
   const pillRgb = parse(pillColor);
   const settings = {

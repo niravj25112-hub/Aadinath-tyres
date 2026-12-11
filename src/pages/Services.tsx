@@ -6,21 +6,21 @@ import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Services() {
   return (
-    <div className="bg-white">
-      {/* Editorial Header inspired by "Every wheel. Taken care of." */}
+    <div className="bg-bg">
+      {/* Editorial Header — utilitarian style */}
       <section className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 sm:pt-20 lg:px-8">
-        <span className="text-xs font-bold uppercase tracking-[0.22em] text-brand-red">
+        <span className="text-xs font-medium uppercase tracking-wider text-orange">
           What We Do
         </span>
 
-        <div className="mt-3 flex flex-col justify-between gap-6 border-b border-slate-200 pb-10 md:flex-row md:items-end">
-          <h1 className="text-4xl font-bold leading-tight text-navy-dark sm:text-5xl">
+        <div className="mt-3 flex flex-col justify-between gap-6 border-b border-border pb-10 md:flex-row md:items-end">
+          <h1 className="text-4xl font-bold leading-tight text-fg sm:text-5xl">
             Every wheel.
             <br />
-            <span className="italic">Taken care of.</span>
+            <span className="italic text-fg-muted">Taken care of.</span>
           </h1>
 
-          <p className="max-w-sm text-sm leading-relaxed text-cool-grey sm:text-base">
+          <p className="max-w-sm text-sm leading-relaxed text-fg-muted sm:text-base">
             Small adjustments. Big difference. Expert care for the parts that connect you safely
             to the road.
           </p>
@@ -34,27 +34,27 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Bottom Booking CTA Band */}
-      <section className="bg-surface py-14 sm:py-16">
+      {/* Bottom Booking CTA Band — utilitarian card */}
+      <section className="bg-fg py-14 sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
+          <div className="card-util p-6 md:flex-1">
+            <span className="text-xs font-medium uppercase tracking-wider text-orange">
               Quick Workshop Service
             </span>
-            <h2 className="mt-2 text-2xl font-bold text-navy-dark sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
               Need fitting, alignment, or a puncture check today?
             </h2>
-            <p className="mt-1 text-sm text-cool-grey">
+            <p className="mt-1 text-sm text-white/70">
               Open {shopInfo.timings} • {shopInfo.address}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 md:w-auto">
             <a
               href={getWhatsAppUrl('Hi Aadinath Tyres, I would like to book a wheel service.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3 text-sm font-bold text-white shadow-md shadow-brand-red/25 transition hover:bg-brand-red-dark"
+              className="inline-flex items-center gap-2 rounded-lg bg-orange px-6 py-3 text-sm font-bold text-white transition hover:bg-orange/90"
             >
               <MessageCircle className="h-4 w-4" />
               Book on WhatsApp
@@ -62,9 +62,9 @@ export default function Services() {
             </a>
             <a
               href={shopInfo.phoneHref}
-              className="inline-flex items-center gap-2 rounded-xl border border-navy-dark/20 bg-white px-6 py-3 text-sm font-bold text-navy-dark transition hover:border-navy-dark"
+              className="inline-flex items-center gap-2 rounded-lg border-2 border-border px-6 py-3 text-sm font-bold text-white transition hover:border-orange hover:bg-white/5"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-4 w-4 text-orange" />
               Call {shopInfo.phoneDisplay}
             </a>
           </div>

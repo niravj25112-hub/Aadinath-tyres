@@ -1,71 +1,164 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-dark: #0F1F3D;
-  --color-navy-mid: #1A3560;
-  --color-brand-red: #E8162B;
-  --color-brand-red-dark: #C41123;
-  --color-surface: #F4F6F9;
-  --color-cool-grey: #6B7A99;
+  /* Bold Industrial & Honest — Workshop Manual Palette */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #FAFAFA;
+  --color-fg: #0A0A0A;
+  --color-fg-muted: #525252;
+  --color-border: #E5E5E5;
+  --color-border-strong: #D4D4D4;
 
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-orange: #FF6B00;
+  --color-orange-hover: #E85D00;
+  --color-orange-light: #FFF4ED;
+
+  --color-red: #E8162B;
+  --color-red-hover: #C41123;
+  --color-red-light: #FEF2F2;
+
+  --color-focus: #FF6B00;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-ui: "Space Grotesk", system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-sans);
-    color: var(--color-cool-grey);
-    background-color: #ffffff;
+    font-family: var(--font-ui);
+    color: var(--color-fg);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply min-h-screen flex flex-col;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    color: var(--color-navy-dark);
+    color: var(--color-fg);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* Mono for technical data */
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+
+  /* Focus visible for accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-orange);
+    color: white;
+  }
+
+  ::-moz-selection {
+    background-color: var(--color-orange);
+    color: white;
   }
 }
 
+/* Utility: Stamped badge look */
+.badge-stamp {
+  @apply inline-flex items-center gap-1.5 rounded border-2 border-fg px-3 py-1 text-xs font-semibold uppercase tracking-wider;
+  font-family: var(--font-mono);
+}
+
+.badge-stamp-orange {
+  @apply inline-flex items-center gap-1.5 rounded border-2 border-orange px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-orange-light text-orange;
+  font-family: var(--font-mono);
+}
+
+.badge-stamp-red {
+  @apply inline-flex items-center gap-1.5 rounded border-2 border-red px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-red-light text-red;
+  font-family: var(--font-mono);
+}
+
+.badge-stamp-fg {
+  @apply inline-flex items-center gap-1.5 rounded border-2 border-fg px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-bg text-fg;
+  font-family: var(--font-mono);
+}
+
+/* Additional utility colors for interactive states */
+.bg-orange-light {
+  background-color: var(--color-orange-light);
+}
+
+/* Utility: Inspection tag */
+.tag-inspect {
+  @apply inline-flex items-center gap-1 rounded border border-border px-2.5 py-0.5 text-[11px] font-medium text-fg-muted bg-bg-alt;
+  font-family: var(--font-mono);
+}
+
+/* Utility: Card — utilitarian, bordered, minimal radius */
+.card-util {
+  @apply rounded-lg border border-border bg-bg p-6 transition-all duration-200 hover:border-border-strong;
+}
+
+.card-util-hover-lift {
+  @apply rounded-lg border border-border bg-bg p-6 transition-all duration-200 hover:border-border-strong hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)];
+}
+
+/* Utility: Divider line */
+.divider {
+  @apply h-px bg-border;
+}
+
+.divider-strong {
+  @apply h-px bg-border-strong;
+}
+
+/* Utility: Grid lines visible */
+.grid-lines > * {
+  @apply border-b border-border pb-6 last:border-0 last:pb-0;
+}
+
+/* Animations — kept minimal, respect reduced motion */
 @keyframes marquee-left {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
 
 @keyframes marquee-right {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
 }
 
-@keyframes border-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+@keyframes tyre-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes page-transition-enter {
+  0% { transform: translateX(100%) rotate(0deg); opacity: 0; }
+  100% { transform: translateX(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes page-transition-exit {
+  0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateX(-100%) rotate(180deg); opacity: 0; }
 }
 
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marquee-left 28s linear infinite;
+  animation: marquee-left 30s linear infinite;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marquee-right 28s linear infinite;
+  animation: marquee-right 30s linear infinite;
 }
 
 .marquee-track:hover .animate-marquee-left,
@@ -73,15 +166,37 @@
   animation-play-state: paused;
 }
 
-.animate-border-flow {
-  background-size: 200% 200%;
-  animation: border-flow 6s ease infinite;
+.animate-tyre-spin {
+  animation: tyre-spin 1.2s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
   .animate-marquee-right,
-  .animate-border-flow {
-    animation: none;
+  .animate-tyre-spin,
+  [style*="animation"] {
+    animation: none !important;
+    transition: none !important;
   }
+}
+
+/* Scrollbar — subtle */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fg-muted);
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
 }

@@ -28,7 +28,7 @@ export default function CategoryTabs({
 }: CategoryTabsProps) {
   return (
     <div className="space-y-4">
-      {/* Vehicle Category Tabs */}
+      {/* Vehicle Category Tabs — utilitarian badge style */}
       <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Vehicle Categories">
         {categories.map((cat) => {
           const isActive = activeCategory === cat.id;
@@ -39,15 +39,17 @@ export default function CategoryTabs({
               role="tab"
               aria-selected={isActive}
               onClick={() => onCategoryChange(cat.id)}
-              className={`relative cursor-pointer rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-                isActive ? 'text-white' : 'bg-surface text-navy-dark/80 hover:text-navy-dark'
+              className={`relative cursor-pointer rounded-lg border-2 px-4 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                isActive
+                  ? 'border-orange bg-orange text-white'
+                  : 'border-border bg-white text-fg hover:border-orange hover:bg-fg/5'
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="product-category-pill"
                   transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  className="absolute inset-0 rounded-xl bg-navy-dark shadow-md"
+                  className="absolute inset-0 rounded-lg bg-orange"
                 />
               )}
               <span className="relative z-10">{cat.label}</span>
@@ -56,9 +58,9 @@ export default function CategoryTabs({
         })}
       </div>
 
-      {/* Brand Filter Pills */}
+      {/* Brand Filter Pills — inspection tag style */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-cool-grey">
+        <span className="mr-1 text-xs font-medium uppercase tracking-wider text-fg-muted">
           Brand:
         </span>
         {['All', ...brands].map((brand) => {
@@ -68,10 +70,10 @@ export default function CategoryTabs({
               key={brand}
               type="button"
               onClick={() => onBrandChange(brand)}
-              className={`cursor-pointer rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
+              className={`cursor-pointer rounded-lg border-2 px-3.5 py-1 text-xs font-semibold transition-all duration-200 ${
                 isSelected
-                  ? 'border-brand-red bg-brand-red text-white shadow-sm'
-                  : 'border-slate-200 bg-white text-navy-dark/75 hover:border-navy-dark/30 hover:text-navy-dark'
+                  ? 'border-orange bg-orange text-white'
+                  : 'border-border bg-white text-fg hover:border-orange hover:bg-fg/5'
               }`}
             >
               {brand}
