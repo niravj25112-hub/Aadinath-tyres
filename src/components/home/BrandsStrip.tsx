@@ -61,8 +61,8 @@ export default function BrandsStrip() {
           <span className="inline-flex items-center gap-1.5 rounded border-2 border-orange bg-orange-light px-3 py-1 font-mono-tech text-xs font-semibold uppercase tracking-wider text-orange">
             Authorized Dealer
           </span>
-          <h2 className="mt-3 text-3xl font-bold text-fg sm:text-4xl lg:text-5xl">
-            6 Iconic Tyre Brands. One Trusted Roof.
+          <h2 className="mt-3 text-3xl font-bold leading-[1.0] tracking-tight uppercase text-fg sm:text-4xl lg:text-5xl">
+            6 ICONIC TYRE BRANDS. ONE TRUSTED ROOF.
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-fg-muted">
             Hover to pause or click any brand logo to explore its specialty and enquire on WhatsApp.

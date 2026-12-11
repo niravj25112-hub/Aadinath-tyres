@@ -76,7 +76,7 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop Navigation — utilitarian bold uppercase */}
+          {/* Desktop Navigation — industrial bold uppercase */}
           <nav
             className="hidden items-center gap-6 lg:flex"
             aria-label="Main Navigation"
@@ -87,11 +87,11 @@ export default function Navbar() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`py-6 text-sm font-bold tracking-tight uppercase transition-colors ${
+                  className={`py-6 text-[11px] font-bold tracking-widest uppercase transition-colors ${
                     active ? 'text-orange' : 'text-fg hover:text-orange'
                   }`}
                 >
-                  {link.label}
+                  {link.label.toUpperCase()}
                 </Link>
               );
             })}

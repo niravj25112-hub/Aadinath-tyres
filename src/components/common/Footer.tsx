@@ -43,7 +43,7 @@ export default function Footer() {
 
         {/* Quick Links */}
         <div>
-          <h4 className="font-bold text-lg text-white uppercase tracking-wider">Quick Links</h4>
+          <h4 className="font-bold text-[11px] uppercase tracking-widest text-white">QUICK LINKS</h4>
           <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
             {quickLinks.map((link) => (
               <li key={link.to}>
@@ -60,7 +60,7 @@ export default function Footer() {
 
         {/* Contact & Timings */}
         <div>
-          <h4 className="font-bold text-lg text-white uppercase tracking-wider">Visit or Call</h4>
+          <h4 className="font-bold text-[11px] uppercase tracking-widest text-white">VISIT OR CALL</h4>
           <ul className="mt-3 space-y-3 text-sm text-white/80">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange" />

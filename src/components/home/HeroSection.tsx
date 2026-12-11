@@ -16,16 +16,16 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-fg-muted">
+          <span className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-fg-muted">
             <span className="h-1.5 w-1.5 rounded bg-orange" />
-            Your Local Tyre &amp; Wheel Specialists • Chitri, Dungarpur
+            YOUR LOCAL TYRE &amp; WHEEL SPECIALISTS  •  CHITRI, DUNGARPUR
           </span>
 
           <div className="mt-4 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <h1 className="text-5xl font-bold leading-[1.04] tracking-tight text-fg sm:text-6xl lg:text-7xl">
-              Good tyres.
+            <h1 className="text-5xl font-bold leading-[1.0] tracking-tighter uppercase text-fg sm:text-6xl lg:text-7xl">
+              GOOD TYRES.
               <br />
-              Better journeys.
+              BETTER JOURNEYS.
             </h1>
 
             <div className="max-w-md space-y-5">
@@ -98,8 +98,8 @@ export default function HeroSection() {
                 Tyres That Fit Your Life
               </span>
 
-              <h2 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-                Your car. Your roads. Your right tyre.
+              <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight uppercase text-white sm:text-3xl lg:text-4xl">
+                YOUR CAR. YOUR ROADS. YOUR RIGHT TYRE.
               </h2>
 
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base lg:mx-0">

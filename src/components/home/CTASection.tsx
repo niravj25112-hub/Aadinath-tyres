@@ -24,14 +24,14 @@ export default function CTASection() {
       >
         {/* Left: Pop in. Roll out happier. — utilitarian card */}
         <div className="lg:col-span-6 lg:border-r lg:border-border lg:pr-10">
-          <span className="text-xs font-medium uppercase tracking-wider text-orange">
-            Let&apos;s Get You Road-Ready
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-orange">
+            LET&apos;S GET YOU ROAD-READY
           </span>
 
-          <h2 className="mt-3 text-4xl font-bold leading-tight text-white sm:text-5xl">
-            Pop in.
+          <h2 className="mt-3 text-3xl font-bold leading-[1.0] tracking-tight uppercase text-white sm:text-4xl lg:text-5xl">
+            POP IN.
             <br />
-            Roll out happier.
+            ROLL OUT HAPPIER.
           </h2>
 
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
